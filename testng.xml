@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Mango Mart Suite" verbose="1">
+
+  <listeners>
+    <!-- takes a screenshot whenever a test fails -->
+    <listener class-name="com.mangomart.tests.TestListener"/>
+  </listeners>
+
+  <!-- One browser for the whole class: accounts live in the browser's storage,
+       so these tests must share the same session, in order. -->
+  <test name="End-to-end shopping flow">
+    <classes>
+      <class name="com.mangomart.tests.ShopE2ETest"/>
+    </classes>
+  </test>
+
+  <!-- Fresh browser for every test -->
+  <test name="Negative and validation tests">
+    <classes>
+      <class name="com.mangomart.tests.NegativeTests"/>
+    </classes>
+  </test>
+
+</suite>
